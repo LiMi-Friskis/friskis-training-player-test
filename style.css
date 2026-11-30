@@ -571,3 +571,6 @@ body:has(.live)>main>.live{flex:0 0 auto;width:100%}
 body:has(.live) .liveProfile{flex:none;height:clamp(100px,22vh,210px)}
 body:has(.live)>footer{flex:0 0 auto;position:static}
 @media(max-height:750px) and (min-width:801px){body:has(.live) .liveProfile{height:clamp(95px,19vh,160px)}}
+
+/* Center the white line on the calibrated time coordinate. */
+.liveProfile .marker,.dash-profile .marker{transform:translateX(-50%);pointer-events:none}
