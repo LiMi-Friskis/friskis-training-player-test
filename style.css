@@ -575,7 +575,7 @@ body:has(.live)>footer{flex:0 0 auto;position:static}
 /* Center the white line on the calibrated time coordinate. */
 .liveProfile .marker,.dash-profile .marker{transform:translateX(-50%);pointer-events:none}
 
-/* Beta 1.03.1 Test 2: simplified terrain playback only. */
+/* Beta 1.03.1 Test 3: simplified terrain playback only. */
 .terrain-player .liveTop,.terrain-player .dash-grid{grid-template-columns:minmax(0,1fr)}
 .terrain-player .terrain-total{text-align:center;min-width:0}
 .terrain-player .terrain-total .label{letter-spacing:3px;color:#b8bec2;font-weight:bold}
@@ -591,3 +591,8 @@ body:has(.live)>footer{flex:0 0 auto;position:static}
 @media(max-width:800px){
  .terrain-player .terrain-total-time{font-size:clamp(44px,10vw,75px)}
 }
+
+/* Test 3: optional per-block back profile. */
+.editor.back-editor .row{grid-template-columns:30px 75px 80px minmax(100px,1fr) minmax(120px,1.3fr) 110px 150px}
+.hill-select{width:100%;min-width:0;background:#151c20;color:#fff;border:1px solid #354148;border-radius:7px;padding:8px}
+@media(max-width:850px){.editor.back-editor .row{grid-template-columns:24px 65px 70px minmax(80px,1fr) minmax(90px,1fr) 95px 140px}.editor.back-editor #rows,.editor.back-editor .row-head{min-width:640px}.editor.back-editor{overflow-x:auto}}
