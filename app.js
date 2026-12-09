@@ -29,8 +29,8 @@ const sec=t=>{let [m,s]=String(t).split(':').map(Number);return (m||0)*60+(s||0)
 const fmt=s=>`${Math.floor(Math.max(0,s)/60)}:${String(Math.max(0,s)%60).padStart(2,'0')}`;
 function color(b){b=+b;if(b<=9)return'#7DD3FC';if(b<=12)return'#2563EB';if(b<=14)return'#22C55E';if(b<=17)return'#FACC15';if(b<=19)return'#EF4444';return'#5B0A0A'}
 function total(p){return p.parts.reduce((a,x)=>a+sec(x.time),0)}
-function setBrand(title='FRISKIS TRAINING PLAYER',sub='BETA 1.03.1 · TEST 4'){brandTitle.textContent=title;brandSub.innerHTML=sub;brandSub.style.display=sub?'block':'none'}
-function setAppBrand(){setBrand('FRISKIS TRAINING PLAYER','BETA 1.03.1 · TEST 4')}
+function setBrand(title='FRISKIS TRAINING PLAYER',sub='BETA 1.03.1 · TEST 3'){brandTitle.textContent=title;brandSub.innerHTML=sub;brandSub.style.display=sub?'block':'none'}
+function setAppBrand(){setBrand('FRISKIS TRAINING PLAYER','BETA 1.03.1 · TEST 3')}
 function setHomeButton(show=true){homeBtn.style.display=show?'inline-block':'none'}
 function cache(){localStorage.setItem(KEY,JSON.stringify(passes))}
 function loadCache(){try{return JSON.parse(localStorage.getItem(KEY)||'[]')}catch{return[]}}
@@ -239,7 +239,7 @@ let musicSelectedFiles=[];
 function showMusicImport(){
   if(!auth){login();return}
   if(!isSuper()){alert('Filimport kräver Super User.');return}
-  stop();setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 4');setHomeButton(true);musicImportDraft=null;musicSelectedFiles=[];
+  stop();setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 3');setHomeButton(true);musicImportDraft=null;musicSelectedFiles=[];
   app.innerHTML=`${userTools()}<div class="music-import-shell"><div class="music-step">1 AV 3 · FILER</div><h1>Skapa pass från fil</h1><p class="muted">Importera träningsscheman eller musiklistor som PDF, PNG, JPG eller WEBP. Sidnummer används för att sortera schemat.</p>
   <div class="music-upload-card"><label class="music-drop" id="musicDropZone" for="musicScreenshots" ondragenter="musicDragEnter(event)" ondragover="musicDragOver(event)" ondragleave="musicDragLeave(event)" ondrop="musicDrop(event)"><b>📄 Dra filer hit eller klicka för att välja</b><span>PDF, PNG, JPG, WEBP · högst 10 filer</span></label><input id="musicScreenshots" class="sr-only" type="file" accept="application/pdf,image/png,image/jpeg,image/webp" multiple onchange="setMusicFiles(this.files)"><div id="musicFilePreview" class="music-file-preview"></div></div>
   <div class="music-upload-card"><h3>Terrängpass från två underlag</h3><p class="muted">Har du en separat musiklista och ett handskrivet schema? Använd kombinerad import för att matcha dem låt för låt.</p><button onclick="showCombinedTerrainImport()">KOMBINERA MUSIKLISTA + TRÄNINGSSCHEMA</button></div>
@@ -248,7 +248,7 @@ function showMusicImport(){
 let combinedMusicFiles=[],combinedScheduleFiles=[];
 function showCombinedTerrainImport(){
  if(!isSuper())return;
- setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 4');setHomeButton(true);
+ setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 3');setHomeButton(true);
  app.innerHTML=`${userTools()}<div class="music-import-shell"><div class="music-step">TERRÄNGPASS · TVÅ UNDERLAG</div><h1>Kombinera musik och träningsschema</h1><p class="muted">En låt motsvarar ett intervall. Låtarnas tider gäller; schemat ger moment och föreslagen intensitet. Granska alltid AI-tolkningen.</p><div class="music-upload-card"><label><b>1. Musiklista (PDF eller bild)</b></label><input type="file" accept="application/pdf,image/*" multiple onchange="combinedMusicFiles=[...this.files]"></div><div class="music-upload-card"><label><b>2. Träningsschema (PDF eller bild)</b></label><input type="file" accept="application/pdf,image/*" multiple onchange="combinedScheduleFiles=[...this.files]"><p class="muted">Handskrivna scheman utan tydliga tabeller kan behöva kompletteras manuellt.</p></div><div class="actions"><button class="primary" id="combinedAnalyze" onclick="analyzeCombinedTerrain()">ANALYSERA OCH MATCHA</button><button onclick="showMusicImport()">TILLBAKA</button></div></div>`;
 }
 function terrainSuggestedBorg(row,previous=12){
@@ -381,7 +381,7 @@ function chooseScheduleIntensity(){
  const ftp=d.rows.some(r=>r.ftp_percent!=null&&r.ftp_percent!=='');
  if(!borg&&!ftp){alert('Inga Borg- eller FTP-värden hittades. Kontrollera underlaget.');return}
  if(borg&&ftp){
-  setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 4');setHomeButton(true);
+  setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 3');setHomeButton(true);
   app.innerHTML=`<div class="music-import-shell" style="max-width:680px;margin:8vh auto"><div class="music-step">VÄLJ INTENSITETSMODELL</div><h1>Borg och FTP har upptäckts</h1><p class="muted">Vilken intensitetsmodell vill du använda för det importerade passet?</p><div class="actions"><button class="primary" onclick="openImportedSchedule('borg')">BORG (6–20)</button><button class="primary" onclick="openImportedSchedule('ftp')">% FTP</button><button onclick="showMusicImport()">AVBRYT</button></div></div>`;
  }else openImportedSchedule(borg?'borg':'ftp');
 }
@@ -440,7 +440,7 @@ function createTerrainDraftFromMusic(){
 }
 function showMusicImportPreview(){
   if(!musicImportDraft){showMusicImport();return}
-  setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 4');setHomeButton(true);const c=musicCounts(musicImportDraft.items);
+  setBrand('FRISKIS TRAINING PLAYER','FILIMPORT · BETA 1.03.1 · TEST 3');setHomeButton(true);const c=musicCounts(musicImportDraft.items);
   app.innerHTML=`${userTools()}<div class="music-import-shell wide"><div class="music-step">2 AV 3 · GRANSKA</div><div class="toprow"><div><h1>${escAttr(musicImportDraft.title)}</h1><div class="muted">Kontrollera AI-tolkningen innan passet skapas.${musicImportDraft.deduplicated_count?` · ${musicImportDraft.deduplicated_count} överlappande poster togs bort.`:''}</div></div><div id="musicStats" class="music-stats"><b>${c.tracks} låtar</b><span>${c.pauses} pauser</span><span>${fmt(c.total)}</span></div></div>
   ${musicImportDraft.combinedMode?`<p class="muted"><b>Matchning:</b> ${musicImportDraft.items.length} låtar · ${musicImportDraft.combinedScheduleCount} schemarader. ${escAttr(musicImportDraft.combinedWarning||"Borg-värden utan angiven siffra är förslag, inte uppmätta värden.")}</p>`:""}
   <label class="music-terrain-choice"><input type="checkbox" ${musicImportDraft.terrainMode?'checked':''} onchange="setTerrainMusicMode(this.checked)"> En låt per intervall – skapa Terrängprofil (Borg)</label>
@@ -531,7 +531,7 @@ async function updateAutoProSetting(input){
   finally{input.disabled=false}
 }
 function saveSettings(){localStorage.setItem(SETTINGS_KEY,JSON.stringify(settings))}
-function showHelp(){setAppBrand();setHomeButton(true);app.innerHTML=`<div class="helpbox"><h1>Friskis Training Player</h1><p><b>Beta 1.03.1 · Test 4</b></p><p>Skapa, redigera och kör träningspass med valbar aktivitet och intensitetsmodell. Borg använder exakta nivåer och FTP zoner i % FTP.</p><p class="muted">Admin och Super User kan under Registervård administrera aktiviteter, intensitetsmodeller, intensitetsvärden, moment och beskrivningsförslag.</p><p class="muted">Publika pass kan köras utan inloggning. Inloggning krävs för att skapa eller redigera pass.</p><h3>Om</h3><p>Utvecklad av LiMi Equus AB</p><div class="copyright">© 2026 LiMi Equus AB. Alla rättigheter förbehållna.</div><div class="actions"><button class="primary" onclick="list()">MINA PASS</button></div></div>`}
+function showHelp(){setAppBrand();setHomeButton(true);app.innerHTML=`<div class="helpbox"><h1>Friskis Training Player</h1><p><b>Beta 1.03.1 · Test 3</b></p><p>Skapa, redigera och kör träningspass med valbar aktivitet och intensitetsmodell. Borg använder exakta nivåer och FTP zoner i % FTP.</p><p class="muted">Admin och Super User kan under Registervård administrera aktiviteter, intensitetsmodeller, intensitetsvärden, moment och beskrivningsförslag.</p><p class="muted">Publika pass kan köras utan inloggning. Inloggning krävs för att skapa eller redigera pass.</p><h3>Om</h3><p>Utvecklad av LiMi Equus AB</p><div class="copyright">© 2026 LiMi Equus AB. Alla rättigheter förbehållna.</div><div class="actions"><button class="primary" onclick="list()">MINA PASS</button></div></div>`}
 
 function fmtDateTime(value){
   if(!value)return '—';
@@ -972,15 +972,10 @@ function presentationMode(p){const m=p?.parts?.[0]?.presentation_mode;return m==
 function backEnabled(p){return presentationMode(p)==='backprofile'}
 function terrainEnabled(p){return presentationMode(p)!=='bars'}
 function hillShape(part){return ['up','down'].includes(part?.profile_shape)?part.profile_shape:'flat'}
-function hillHeights(p,i){
- const part=p.parts[i],high=intensityHeight(p,part),shape=hillShape(part);
- const low=Math.max(5,high-2/14*100);
- return shape==='up'?[low,high]:shape==='down'?[high,low]:[high,high];
-}
-function hillEnd(p,i){return hillHeights(p,i)[1]}
+function hillEnd(p,i){const a=intensityHeight(p,p.parts[i]),b=p.parts[i+1]?intensityHeight(p,p.parts[i+1]):a;const shape=hillShape(p.parts[i]);return shape==='up'&&b>a||shape==='down'&&b<a?b:a}
 function backSvg(p){
  const W=1400,H=260,base=245,T=total(p)||1;let start=0;
- const paths=p.parts.map((part,i)=>{const end=start+W*Math.max(0,sec(part.time))/T;const gap=Math.min(1.5,(end-start)/4);const y=v=>base-235*v/100;const d=`M${start+gap} ${base} V${y(hillHeights(p,i)[0])} L${end-gap} ${y(hillEnd(p,i))} V${base} Z`;start=end;return `<path d="${d}" fill="${escAttr(intensityColor(p,part))}"/>`}).join('');
+ const paths=p.parts.map((part,i)=>{const end=start+W*Math.max(0,sec(part.time))/T;const gap=Math.min(1.5,(end-start)/4);const y=v=>base-235*v/100;const d=`M${start+gap} ${base} V${y(intensityHeight(p,part))} L${end-gap} ${y(hillEnd(p,i))} V${base} Z`;start=end;return `<path d="${d}" fill="${escAttr(intensityColor(p,part))}"/>`}).join('');
  return `<svg class="terrain-svg backprofile-svg" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Backprofil">${paths}<path d="M0 ${base}H${W}" stroke="#a6b1b8" stroke-width="1"/></svg>`;
 }
 function profileSvg(p){return backEnabled(p)?backSvg(p):terrainSvg(p)}
@@ -1069,6 +1064,7 @@ function drawEdit(focus=null){
   <div class="meta-grid"><div class="field"><label>Aktivitet</label><select onchange="active.p.activity_type_id=this.value;drawEdit()">${registries.activities.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}" ${x.id===p.activity_type_id?'selected':''}>${x.name}</option>`).join('')}</select></div><div class="field"><label>Intensitetsmodell</label><select onchange="active.p.intensity_model_id=this.value;if(!isBorgScale(active.p))active.p.parts.forEach(x=>{if(x.presentation_mode==='terrain')delete x.presentation_mode});const v=intensityValues(active.p)[0];if(v)active.p.parts.forEach(x=>x.intensity=v.code);drawEdit()">${registries.models.filter(x=>x.is_active!==false).map(x=>`<option value="${x.id}" ${x.id===p.intensity_model_id?'selected':''}>${x.name}</option>`).join('')}</select></div><div class="field"><label>Visning</label><select onchange="setPresentationMode(this.value)"><option value="bars" ${presentationMode(p)==='bars'?'selected':''}>Staplar (standard)</option>${isBorg?`<option value="terrain" ${presentationMode(p)==='terrain'?'selected':''}>Terrängprofil</option>`:''}<option value="backprofile" ${backEnabled(p)?'selected':''}>Backprofil</option></select></div>${isSuper()?`<div class="field owner-field"><label>Ägare</label><select onchange="active.p.owner_id=this.value">${profiles.filter(x=>x.is_active!==false).map(x=>`<option value="${x.user_id}" ${x.user_id===p.owner_id?'selected':''}>${escAttr(x.display_name||'Användare')} · ${roleLabel(x.role)}</option>`).join('')}</select></div>`:`<div class="field owner-field"><label>Ägare</label><div class="readonly-field">${escAttr(ownerName(p))}</div></div>`}</div>
   <div class="visibility"><b>Synlighet:</b><label><input type="radio" name="vis" ${p.visibility!=='private'?'checked':''} onchange="active.p.visibility='public'"> 🌐 Publikt</label><label><input type="radio" name="vis" ${p.visibility==='private'?'checked':''} onchange="active.p.visibility='private'"> 🔒 Privat</label></div>
   ${profileMarkup(p,'profile editor-profile')}
+  ${backEnabled(p)?'<p class="muted">Uppför kräver högre intensitet i nästa block, nedför lägre. Annars visas blocket plant. Sista blocket visas alltid plant.</p>':''}
   <div class="row row-head"><span>#</span><span>Tid</span><span>Intensitet</span><span>Moment</span><span>Beskrivning</span>${backEnabled(p)?'<span>Profil</span>':''}<span></span></div>
   <div id="rows">${p.parts.map((x,j)=>`${j>0?`<div class="insert-block"><button type="button" onclick="insertPartAt(${j})">＋ Infoga block</button></div>`:''}${x.music_labels?.length?`<div class="music-block-label"><span>🎵</span><span>${x.music_labels.map(escAttr).join(' · ')}</span></div>`:''}<div class="row editor-block" data-row="${j}" ondragover="blockDragOver(event,${j})" ondragleave="blockDragLeave(event)" ondrop="blockDrop(event,${j})"><b>${j+1}</b>
   <input data-field="time" value="${escAttr(x.time)}" oninput="setPart(${j},'time',this.value)" onkeydown="editorKey(event,${j},'time')">
@@ -1292,7 +1288,7 @@ function snapshotBlock(part,index,p){
   if(m?.code==='ftp'){targets.ftpMin=v?.min_value??null;targets.ftpMax=v?.max_value??null}
   return {
     id:String(part.id??index+1),order:index,name:part.moment||'',durationSec:sec(part.time),
-    ...(backEnabled(p)?{profileShape:hillShape(part),profileStartHeightPercent:hillHeights(p,index)[0],profileEndHeightPercent:hillEnd(p,index)}:{}),description:part.instruction||'',color:intensityColor(p,part),intensityHeightPercent:intensityHeight(p,part),targets
+    ...(backEnabled(p)?{profileShape:hillShape(part),profileEndHeightPercent:hillEnd(p,index)}:{}),description:part.instruction||'',color:intensityColor(p,part),intensityHeightPercent:intensityHeight(p,part),targets
   };
 }
 function buildPassSnapshot(p){
